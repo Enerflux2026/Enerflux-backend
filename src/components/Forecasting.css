@@ -1,0 +1,53 @@
+.forecast-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.forecast-header {
+  margin-bottom: 0.5rem;
+}
+
+.forecast-title {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.forecast-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.forecast-weather-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.weather-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.weather-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.weather-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.forecast-chart-card {
+  padding: 2rem;
+}

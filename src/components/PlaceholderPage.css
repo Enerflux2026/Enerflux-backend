@@ -1,0 +1,97 @@
+.placeholder-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding: 2rem;
+}
+
+.placeholder-card {
+  max-width: 600px;
+  width: 100%;
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.placeholder-icon-wrapper {
+  width: 96px;
+  height: 96px;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+.placeholder-icon {
+  color: var(--accent-primary);
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+}
+
+.placeholder-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.placeholder-description {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 80%;
+}
+
+.placeholder-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-secondary);
+}
+
+.status-dot.pulsing {
+  box-shadow: 0 0 10px var(--accent-secondary);
+  animation: pulse-secondary 2s infinite;
+}
+
+@keyframes pulse-secondary {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.placeholder-btn {
+  background: transparent;
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.placeholder-btn:hover {
+  background: var(--accent-primary-dim);
+  box-shadow: 0 0 15px var(--accent-primary-dim);
+}
