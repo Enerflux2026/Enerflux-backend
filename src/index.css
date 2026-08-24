@@ -167,7 +167,7 @@ button:active {
   bottom: 0;
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(4px);
-  z-index: 40;
+  z-index: 190;
 }
 
 @media (max-width: 1024px) {

@@ -6,7 +6,7 @@
   flex-direction: column;
   height: 100vh;
   transition: transform 0.3s ease;
-  z-index: 50;
+  z-index: 200;
   flex-shrink: 0;
 }
 
