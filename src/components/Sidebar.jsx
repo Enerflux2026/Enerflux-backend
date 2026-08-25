@@ -24,7 +24,9 @@ const Sidebar = ({ activeItem, onNavigate, isOpen, onClose }) => {
     <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
       <div className="sidebar-logo">
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <img src="/Enerflux Logo.svg" alt="EnerFlux Logo" style={{ width: '160px', height: 'auto' }} />
+          <a href="https://enerflux.net/">
+            <img src="/Enerflux Logo.svg" alt="EnerFlux Logo" style={{ width: '160px', height: 'auto' }} />
+          </a>
         </div>
         <button className="mobile-close-btn" onClick={onClose}>
           <X size={24} color="var(--text-primary)" />

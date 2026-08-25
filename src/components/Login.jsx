@@ -14,6 +14,15 @@ const Login = ({ onLogin }) => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
+
+  // Password Validation Criteria
+  const hasLength = password.length >= 8;
+  const hasUpperCase = /[A-Z]/.test(password);
+  const hasLowerCase = /[a-z]/.test(password);
+  const hasNumber = /[0-9]/.test(password);
+  const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+  const isPasswordValid = hasLength && hasUpperCase && hasLowerCase && hasNumber && hasSpecialChar;
 
   const handleGoogleSignIn = async () => {
     setErrorMsg('');
@@ -40,8 +49,8 @@ const Login = ({ onLogin }) => {
     setSuccessMsg('');
 
     if (isSignup) {
-      if (password.length < 8) {
-        setErrorMsg('Password must be at least 8 characters long.');
+      if (!isPasswordValid) {
+        setErrorMsg('Please ensure your password meets all criteria.');
         return;
       }
       if (password !== confirmPassword) {
@@ -71,7 +80,9 @@ const Login = ({ onLogin }) => {
       <div className="auth-branding">
         <div className="branding-content">
           <div className="branding-logo">
-            <img src="/Enerflux Logo.svg" alt="EnerFlux Logo" style={{ width: '200px', height: 'auto' }} />
+            <a href="https://enerflux.net/">
+              <img src="/Enerflux Logo.svg" alt="EnerFlux Logo" style={{ width: '200px', height: 'auto' }} />
+            </a>
           </div>
           <h1 className="branding-title">
             Optimize Energy Flow<br />With AI Precision
@@ -148,6 +159,8 @@ const Login = ({ onLogin }) => {
                 placeholder="Password" 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                onFocus={() => setIsPasswordFocused(true)}
+                onBlur={() => setIsPasswordFocused(false)}
                 required 
               />
               <button 
@@ -158,6 +171,26 @@ const Login = ({ onLogin }) => {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
+
+            {isSignup && (isPasswordFocused || password.length > 0) && (
+              <div className="password-validator">
+                <div className={`validator-item ${hasLength ? 'valid' : ''}`}>
+                  <span className="validator-icon">{hasLength ? '✓' : '○'}</span> At least 8 characters
+                </div>
+                <div className={`validator-item ${hasUpperCase ? 'valid' : ''}`}>
+                  <span className="validator-icon">{hasUpperCase ? '✓' : '○'}</span> Uppercase letter
+                </div>
+                <div className={`validator-item ${hasLowerCase ? 'valid' : ''}`}>
+                  <span className="validator-icon">{hasLowerCase ? '✓' : '○'}</span> Lowercase letter
+                </div>
+                <div className={`validator-item ${hasNumber ? 'valid' : ''}`}>
+                  <span className="validator-icon">{hasNumber ? '✓' : '○'}</span> Number
+                </div>
+                <div className={`validator-item ${hasSpecialChar ? 'valid' : ''}`}>
+                  <span className="validator-icon">{hasSpecialChar ? '✓' : '○'}</span> Special character
+                </div>
+              </div>
+            )}
 
             {isSignup && (
               <div className="form-group-minimal password-group">
