@@ -16,6 +16,7 @@ const Login = ({ onLogin }) => {
   const [successMsg, setSuccessMsg] = useState('');
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
 
+  
   // Password Validation Criteria
   const hasLength = password.length >= 8;
   const hasUpperCase = /[A-Z]/.test(password);
